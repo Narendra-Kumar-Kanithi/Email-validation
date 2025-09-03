@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+    }
+    input {
+      padding: 8px;
+      width: 250px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 8px 15px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Email Validation Example</h2>
+  
+  <input type="text" id="email" placeholder="Enter your email">
+  <button onclick="validateEmail()">Check</button>
+  
+  <p id="result"></p>
+
+  <script>
+    function validateEmail() {
+      let email = document.getElementById("email").value;
+      let result = document.getElementById("result");
+
+
+      let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (regex.test(email)) {
+        result.style.color = "green";
+        result.textContent = "✅ Valid Email Address";
+      } else {
+        result.style.color = "red";
+        result.textContent = "❌ Invalid Email Address";
+      }
+    }
+  </script>
+</body>
+</html>
